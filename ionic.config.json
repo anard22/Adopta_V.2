@@ -1,0 +1,7 @@
+{
+  "name": "AppM",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular"
+}

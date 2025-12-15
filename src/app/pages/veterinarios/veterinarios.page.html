@@ -1,0 +1,59 @@
+<ion-header [translucent]="true">
+  <ion-toolbar
+    style="--background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%)"
+  >
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/login" color="dark"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="color: #d81b60; font-weight: bold"
+      >Veterinarios</ion-title
+    >
+  </ion-toolbar>
+</ion-header>
+
+<ion-content
+  [fullscreen]="true"
+  style="--background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%)"
+>
+  <ion-grid>
+    <ion-row>
+      <ion-col></ion-col>
+      <ion-col
+        ><ion-button shape="round" [routerLink]="['/login']"
+          >Inicio</ion-button
+        ></ion-col
+      >
+      <ion-col></ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="6">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Veterinario </ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p>
+              Medico veterinario Alejandro Javier Fernandez. Telefono :
+              911223345
+            </p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" size-md="6">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Veterinario</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p>
+              Medico veterinario,Juan francisco gonzalez. Telefono : 911223344
+            </p>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid></ion-content
+>

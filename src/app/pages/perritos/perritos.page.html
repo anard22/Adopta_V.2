@@ -1,0 +1,103 @@
+<ion-header [translucent]="true">
+  <ion-toolbar
+    style="--background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%)"
+  >
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/adopciones" color="dark"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="color: #d81b60; font-weight: bold"
+      >Perritos en Adopción</ion-title
+    >
+  </ion-toolbar>
+  <ion-toolbar style="--background: #fce4ec">
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      (ionInput)="filterDogs($event)"
+      placeholder="Buscar por nombre, raza..."
+      animated="true"
+    >
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="content-wrapper">
+    <div class="header-section">
+      <h2>Encuentra a tu compañero perfecto 🐕</h2>
+      <p>Todos estos perritos están buscando un hogar lleno de amor</p>
+    </div>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col
+          size="12"
+          size-md="6"
+          size-lg="4"
+          *ngFor="let dog of filteredDogs"
+        >
+          <ion-card class="pet-card" [class.adopted]="dog.isAdopted">
+            <div class="image-container">
+              <img [src]="dog.image" [alt]="dog.name" />
+              <ion-badge
+                *ngIf="dog.isAdopted"
+                class="adopted-badge"
+                color="danger"
+              >
+                Adoptado
+              </ion-badge>
+              <ion-button
+                class="favorite-btn"
+                fill="clear"
+                (click)="toggleFavorite(dog)"
+                [disabled]="dog.isAdopted"
+              >
+                <ion-icon
+                  slot="icon-only"
+                  [name]="dog.isFavorite ? 'heart' : 'heart-outline'"
+                  [color]="dog.isFavorite ? 'danger' : 'light'"
+                >
+                </ion-icon>
+              </ion-button>
+            </div>
+
+            <ion-card-header>
+              <ion-card-title>{{ dog.name }}</ion-card-title>
+              <ion-card-subtitle>
+                <ion-icon name="paw"></ion-icon>
+                {{ dog.breed }} • {{ dog.age }}
+              </ion-card-subtitle>
+            </ion-card-header>
+
+            <ion-card-content>
+              <p class="description">{{ dog.description }}</p>
+
+              <div class="action-buttons">
+                <ion-button
+                  expand="block"
+                  (click)="adoptDog(dog)"
+                  [disabled]="dog.isAdopted"
+                  [color]="dog.isAdopted ? 'medium' : 'success'"
+                >
+                  <ion-icon slot="start" name="home"></ion-icon>
+                  {{ dog.isAdopted ? 'Ya Adoptado' : 'Adoptar' }}
+                </ion-button>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+
+      <ion-row *ngIf="filteredDogs.length === 0">
+        <ion-col size="12" class="no-results">
+          <ion-icon name="search" size="large"></ion-icon>
+          <h3>No se encontraron perritos</h3>
+          <p>Intenta con otros términos de búsqueda</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

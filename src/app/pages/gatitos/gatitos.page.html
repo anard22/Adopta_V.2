@@ -1,0 +1,103 @@
+<ion-header [translucent]="true">
+  <ion-toolbar
+    style="--background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%)"
+  >
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/adopciones" color="dark"></ion-back-button>
+    </ion-buttons>
+    <ion-title style="color: #d81b60; font-weight: bold"
+      >Gatitos en Adopción</ion-title
+    >
+  </ion-toolbar>
+  <ion-toolbar style="--background: #fce4ec">
+    <ion-searchbar
+      [(ngModel)]="searchTerm"
+      (ionInput)="filterCats($event)"
+      placeholder="Buscar por nombre, raza..."
+      animated="true"
+    >
+    </ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-refresher slot="fixed" (ionRefresh)="handleRefresh($event)">
+    <ion-refresher-content></ion-refresher-content>
+  </ion-refresher>
+
+  <div class="content-wrapper">
+    <div class="header-section">
+      <h2>Encuentra a tu compañero felino 🐱</h2>
+      <p>Todos estos gatitos están buscando un hogar lleno de amor</p>
+    </div>
+
+    <ion-grid>
+      <ion-row>
+        <ion-col
+          size="12"
+          size-md="6"
+          size-lg="4"
+          *ngFor="let cat of filteredCats"
+        >
+          <ion-card class="pet-card" [class.adopted]="cat.isAdopted">
+            <div class="image-container">
+              <img [src]="cat.image" [alt]="cat.name" />
+              <ion-badge
+                *ngIf="cat.isAdopted"
+                class="adopted-badge"
+                color="danger"
+              >
+                Adoptado
+              </ion-badge>
+              <ion-button
+                class="favorite-btn"
+                fill="clear"
+                (click)="toggleFavorite(cat)"
+                [disabled]="cat.isAdopted"
+              >
+                <ion-icon
+                  slot="icon-only"
+                  [name]="cat.isFavorite ? 'heart' : 'heart-outline'"
+                  [color]="cat.isFavorite ? 'danger' : 'light'"
+                >
+                </ion-icon>
+              </ion-button>
+            </div>
+
+            <ion-card-header>
+              <ion-card-title>{{ cat.name }}</ion-card-title>
+              <ion-card-subtitle>
+                <ion-icon name="paw"></ion-icon>
+                {{ cat.breed }} • {{ cat.age }}
+              </ion-card-subtitle>
+            </ion-card-header>
+
+            <ion-card-content>
+              <p class="description">{{ cat.description }}</p>
+
+              <div class="action-buttons">
+                <ion-button
+                  expand="block"
+                  (click)="adoptCat(cat)"
+                  [disabled]="cat.isAdopted"
+                  [color]="cat.isAdopted ? 'medium' : 'success'"
+                >
+                  <ion-icon slot="start" name="home"></ion-icon>
+                  {{ cat.isAdopted ? 'Ya Adoptado' : 'Adoptar' }}
+                </ion-button>
+              </div>
+            </ion-card-content>
+          </ion-card>
+        </ion-col>
+      </ion-row>
+
+      <ion-row *ngIf="filteredCats.length === 0">
+        <ion-col size="12" class="no-results">
+          <ion-icon name="search" size="large"></ion-icon>
+          <h3>No se encontraron gatitos</h3>
+          <p>Intenta con otros términos de búsqueda</p>
+        </ion-col>
+      </ion-row>
+    </ion-grid>
+  </div>
+</ion-content>

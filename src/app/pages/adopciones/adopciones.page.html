@@ -1,0 +1,55 @@
+<ion-header [translucent]="true">
+  <ion-toolbar
+    style="--background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%)"
+  >
+    <ion-title style="color: #d81b60; font-weight: bold">Adopciones</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content
+  [fullscreen]="true"
+  style="--background: linear-gradient(135deg, #fce4ec 0%, #f8bbd0 100%)"
+>
+  <ion-grid>
+    <ion-row>
+      <ion-col></ion-col>
+      <ion-col
+        ><ion-button shape="round" [routerLink]="['/login']"
+          >Inicio</ion-button
+        ></ion-col
+      >
+      <ion-col></ion-col>
+    </ion-row>
+  </ion-grid>
+  <ion-grid>
+    <ion-row>
+      <ion-col size="12" size-md="6">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Adopción de perros</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p>Descubre cómo adoptar un perro y darle un hogar.</p>
+            <ion-button expand="full" routerLink="/perritos"
+              >Adopta un perro</ion-button
+            >
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+
+      <ion-col size="12" size-md="6">
+        <ion-card>
+          <ion-card-header>
+            <ion-card-title>Adopción de gatos</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <p>Descubre cómo adoptar un gato y darle un hogar.</p>
+            <ion-button expand="full" routerLink="/gatitos"
+              >Adopta un gato</ion-button
+            >
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid></ion-content
+>
